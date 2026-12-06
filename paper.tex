@@ -15,10 +15,10 @@
 \begin{center}
 {\fontsize{19bp}{23bp}\selectfont\bfseries The metricity threshold for quantum transport with the Fubini--Study cost\par}
 \vspace{5pt}{\large Zirun Nie\par}Qiuzhen College, Tsinghua University\par
-6 December 2026 \quad Version 1.0
+6 December 2026 \quad Version 1.1
 \end{center}
 \noindent\textbf{Abstract.}
-One-step separable quantum transport with the Fubini--Study ground distance is a metric precisely at orders $2\le p\le\infty$, in every dimension at least two. Throughout this interval it equals the Bures angle. The pure-state Bures chord has the same threshold and gives the usual mixed-state Bures distance. Below two, three commuting qubit states suffice to violate the triangle inequality for either cost. The positive result uses paired decompositions with the same probability for each pair and exactly the root fidelity as the overlap of every pair. More generally we determine the sharp upper and lower transport costs at fixed root fidelity for every continuous decreasing radial cost.
+One-step separable quantum transport with the Fubini--Study ground distance is a metric precisely at orders $2\le p\le\infty$, in every dimension at least two. Throughout this interval it equals the Bures angle. For the Bures chord we extend the quadratic formula of Tóth and Pitrik to all orders $p\ge2$. Below two, three commuting qubit states violate both triangle inequalities. The positive result uses paired decompositions with exactly the root fidelity as the overlap of every pair. We also determine the sharp upper and lower transport costs at fixed root fidelity for every continuous decreasing radial cost.
 
 \section{Two routes through one mixed state}
 Let $e_0$ and $e_1$ be orthogonal unit vectors. One route from $e_0$ to $e_1$ passes through the mixture which puts probability $t$ on $e_1$. Its first leg moves only a fraction $t$ of the mass. For the second leg the same mixture admits a different preparation, using the two superpositions $\sqrt{1-t}\,e_0\pm\sqrt t\,e_1$. Both make an angle strictly smaller than $\pi/2$ with the destination. How much can one save by using these different preparations at the same intermediate state?
@@ -49,7 +49,7 @@ Both are metrics. For each $1\le p<2$ there is a triple of commuting states in a
 It follows that Borsoni's chain operation leaves the angular and chordal one-step values unchanged for $p\ge2$. For $p<2$ the chain operation strictly decreases some values, already between two orthogonal pure states.
 
 \section{One overlap on every pair}
-We use the amplitudes form of Uhlmann's purification principle \cite{uhlmann}. The following simultaneous equalization will also show why the positive range does not depend on $p$.
+Tóth and Pitrik \cite[Thms.~1--2]{tp} obtained the largest mean overlap with common weights and the quadratic Bures chord formula. Their construction chooses an ancillary basis that equalizes the weights. We impose a second diagonal condition in the same basis to make each overlap equal to the common mean. This uses the amplitudes form of Uhlmann's purification principle \cite{uhlmann}.
 
 \begin{lemma}\label{lem:hollow}
 Two self-adjoint trace-class operators of trace zero on the same separable complex Hilbert space have zero diagonals in one orthonormal basis.
@@ -111,6 +111,7 @@ The savings on the second leg are $\arcsin\sqrt t\ge\sqrt t$ for the angle, and 
 \bibitem{borsoni} T. Borsoni, Metric convex extensions and optimal transport on classical and quantum structures, Sec.~3.2, Cor.~3.6 and Rem.~3.9. \href{https://arxiv.org/abs/2512.01722}{arXiv:2512.01722}.
 \bibitem{miller} T. Miller, Metricity of separable quantum optimal transport with the Hilbert--Schmidt cost, Sec.~7. \href{https://arxiv.org/abs/2609.03769}{arXiv:2609.03769}.
 \bibitem{uhlmann} A. Uhlmann, The ``transition probability'' in the state space of a $*$-algebra, \emph{Rep. Math. Phys.} 9 (1976), 273--279. \href{https://doi.org/10.1016/0034-4877(76)90060-4}{doi:10.1016/0034-4877(76)90060-4}.
+\bibitem{tp} G. Tóth and J. Pitrik, Quantum Wasserstein distance and its relation to several types of fidelities, Thms.~1--2, Eqs.~(35) and (52). \href{https://arxiv.org/abs/2506.14523v6}{arXiv:2506.14523v6}.
 \bibitem{counter} The Omega Institute, \emph{An order-one coupling Wasserstein distance violates the triangle inequality}, \href{https://the-omega-institute.github.io/trureturing-mdbook/Blueprint/D5/S3/Quantum/QuantumChannels/CouplingWassersteinTriangleRefutation.html}{public proof record}, pure-state trace-distance cost, accessed 6 December 2026.
 \end{thebibliography}
 \end{document}
