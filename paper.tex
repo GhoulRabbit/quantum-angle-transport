@@ -1,0 +1,116 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=26mm,vmargin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Times New Roman}\setmathfont{texgyretermes-math.otf}
+\setlength{\parskip}{6bp}\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\tr}{\operatorname{tr}}\newcommand{\HH}{\mathcal H}
+\newcommand{\rf}{\mathfrak f}
+\hypersetup{pdftitle={The metricity threshold for quantum transport with the Fubini--Study cost},pdfauthor={Zirun Nie}}
+\begin{document}
+\begin{center}
+{\fontsize{19bp}{23bp}\selectfont\bfseries The metricity threshold for quantum transport with the Fubini--Study cost\par}
+\vspace{5pt}{\large Zirun Nie\par}Qiuzhen College, Tsinghua University\par
+6 December 2026 \quad Version 1.0
+\end{center}
+\noindent\textbf{Abstract.}
+One-step separable quantum transport with the Fubini--Study ground distance is a metric precisely at orders $2\le p\le\infty$, in every dimension at least two. Throughout this interval it equals the Bures angle. The pure-state Bures chord has the same threshold and gives the usual mixed-state Bures distance. Below two, three commuting qubit states suffice to violate the triangle inequality for either cost. The positive result uses paired decompositions with the same probability for each pair and exactly the root fidelity as the overlap of every pair. More generally we determine the sharp upper and lower transport costs at fixed root fidelity for every continuous decreasing radial cost.
+
+\section{Two routes through one mixed state}
+Let $e_0$ and $e_1$ be orthogonal unit vectors. One route from $e_0$ to $e_1$ passes through the mixture which puts probability $t$ on $e_1$. Its first leg moves only a fraction $t$ of the mass. For the second leg the same mixture admits a different preparation, using the two superpositions $\sqrt{1-t}\,e_0\pm\sqrt t\,e_1$. Both make an angle strictly smaller than $\pi/2$ with the destination. How much can one save by using these different preparations at the same intermediate state?
+
+For a unit vector $x$ write $P_x=|x\rangle\langle x|$. A paired pure-state plan for two density operators $\rho,\sigma$ on a complex Hilbert space consists of positive weights $w_j$ and unit vectors $x_j,y_j$ such that
+\[
+          \sum_j w_j P_{x_j}=\rho,\qquad
+          \sum_j w_j P_{y_j}=\sigma .
+\]
+For a pure-state distance $d$ let $W_p^d$ be the infimum of
+$(\sum_j w_j d(P_{x_j},P_{y_j})^p)^{1/p}$ over all such plans. At $p=\infty$ use the supremum of the costs on positive-weight pairs. Finite plans suffice for our positive conclusions in finite dimension. In separable infinite dimension we allow countable plans and trace-norm convergent sums.
+
+Beatty and Stilck França asked about the triangle inequality for this construction \cite[Sec.~IV and App.~C]{bf}. Borsoni identifies the one-step cost with a folded Kantorovich cost and asks when it equals its chain metric \cite[Rem.~3.9]{borsoni}. Miller settled the quadratic Hilbert--Schmidt case in finite dimension \cite[Sec.~7]{miller}. A separate order-one counterexample uses the pure-state trace distance in dimension three \cite{counter}. Here the two ground distances are the angular distance and the chord between optimally phase-aligned unit vectors,
+\[
+ d_{\rm FS}(P_x,P_y)=\arccos|\langle x,y\rangle|,\qquad
+ d_{\rm ch}(P_x,P_y)=\sqrt{2-2|\langle x,y\rangle|}.
+\]
+
+\begin{theorem}\label{thm:main}
+Write $\rf=\rf(\rho,\sigma)=\|\sqrt\rho\,\sqrt\sigma\|_1$ for root fidelity. In every complex separable Hilbert space of dimension at least two and at every $2\le p\le\infty$,
+\[
+ W_p^{d_{\rm FS}}(\rho,\sigma)=\arccos\rf,\qquad
+ W_p^{d_{\rm ch}}(\rho,\sigma)=\sqrt{2-2\rf}.
+\]
+Both are metrics. For each $1\le p<2$ there is a triple of commuting states in any two-dimensional subspace for which both triangle inequalities fail.
+\end{theorem}
+
+It follows that Borsoni's chain operation leaves the angular and chordal one-step values unchanged for $p\ge2$. For $p<2$ the chain operation strictly decreases some values, already between two orthogonal pure states.
+
+\section{One overlap on every pair}
+We use the amplitudes form of Uhlmann's purification principle \cite{uhlmann}. The following simultaneous equalization will also show why the positive range does not depend on $p$.
+
+\begin{lemma}\label{lem:hollow}
+Two self-adjoint trace-class operators of trace zero on the same separable complex Hilbert space have zero diagonals in one orthonormal basis.
+\end{lemma}
+\begin{proof}
+Call the operators $D,E$ and take the numerical range of $D+iE$. It is convex by the Toeplitz--Hausdorff theorem. In finite dimension the average diagonal is zero and belongs to the range. In infinite dimension the diagonal on any orthonormal sequence tends to zero by compactness. If zero lies in the interior of the closure of the range, it belongs to the range by convexity. Otherwise a supporting real line through zero gives a rotated real part of $D+iE$ which is positive semidefinite. Its trace is zero, so it vanishes. The remaining rotated imaginary part is self-adjoint of trace zero. It either vanishes or takes both signs on unit vectors, in which case it takes zero as well. In every case there is a common zero-expectation vector. Take a maximal orthonormal family of such vectors, using ordinary finite induction in finite dimension. The compressions to its orthogonal complement still have trace zero by absolute convergence of diagonals. Any nonzero complement would supply another vector.
+\end{proof}
+
+\begin{lemma}\label{lem:flat}
+There is a paired plan for $\rho,\sigma$ in which
+\[
+                       \langle x_j,y_j\rangle=\rf(\rho,\sigma)
+                  \qquad\text{for every }j .
+\]
+In dimension $d<\infty$ it uses at most $d$ pairs. Every paired plan obeys $\sum_j w_j|\langle x_j,y_j\rangle|\le\rf$.
+\end{lemma}
+\begin{proof}
+Choose Hilbert--Schmidt amplitudes $A,B:K\to H$ with $AA^*=\rho$, $BB^*=\sigma$ and $A^*B\ge0$ of trace $\rf$. To see this, start with $A=\sqrt\rho$, $B_0=\sqrt\sigma$ and write $A^*B_0=V|A^*B_0|$. Extend $V$ to a unitary $U$ and put $B=B_0 U^*$. In finite dimension the two defect spaces have the same dimension. In infinite dimension first extend both amplitudes by zero on an extra copy of $\ell^2$ in their common domain; then the two defect spaces are both countably infinite. In either construction $A^*B=U|A^*B_0|U^*$.
+
+Apply Lemma~\ref{lem:hollow} on $K$ to the two traceless self-adjoint operators
+\[
+                      A^*A-B^*B,\qquad A^*B-\rf A^*A .
+\]
+In the resulting basis $(u_j)$ the columns $Au_j,Bu_j$ have the same squared norm $w_j$. Their inner product is $\rf w_j$. Discard zero columns and normalize. Summing column outer products reconstructs the two marginals.
+
+Conversely absorb individual phases into the $y_j$ so that the inner products are nonnegative. The columns $\sqrt{w_j}x_j$ and $\sqrt{w_j}y_j$ define two amplitudes $X,Y$ for the given marginals. Their Hilbert--Schmidt inner product is at most $\rf$: indeed $X=\sqrt\rho\,V_X$ and $Y=\sqrt\sigma\,V_Y$ for partial isometries, and trace duality bounds $|\tr X^*Y|$ by $\|\sqrt\rho\,\sqrt\sigma\|_1\|V_Y V_X^*\|$. This proves the upper bound.
+\end{proof}
+
+\section{The complete radial-cost envelope}
+Let $g:[0,1]\to[0,\infty)$ be continuous and nonincreasing. Write $T_g$ for the infimum of $\sum_j w_j g(|\langle x_j,y_j\rangle|)$ and $\check g$ for its scalar lower convex envelope on $[0,1]$.
+
+\begin{theorem}\label{thm:envelope}
+For every pair of states, $\check g(\rf)\le T_g(\rho,\sigma)\le g(\rf)$. At each prescribed value of $\rf$, both bounds are attained among states of dimension at most four. Consequently $T_g=g(\rf)$ for all states in all dimensions if and only if $g$ is convex. The minimal worst-pair cost (with $g$ applied before the supremum) equals $g(\rf)$ for every such $g$.
+\end{theorem}
+\begin{proof}
+The convex envelope is nonincreasing. For example, any distribution of overlaps of mean $a<1$ can have its mean increased to $b$ by moving each value $u$ to $u+(1-u)(b-a)/(1-a)$, which weakly decreases the average cost. The minimum average at prescribed mean is precisely the convex envelope, attained on at most two points by the lower boundary of the convex hull of the graph. Jensen's inequality and Lemma~\ref{lem:flat} now bound any plan below by $\check g(\rf)$. The constant-overlap plan attains the stated upper estimate. The same plan attains the worst-pair formula; every plan has infimum overlap at most its average, and $g$ is continuous.
+
+A pair of pure states of any prescribed overlap $a$ forces the upper value. For the lower value, let $a=w a_1+(1-w)a_2$ realize the lower convex envelope. In each of two orthogonal two-dimensional subspaces choose two unit vectors of overlap $a_i$. Form the two block-diagonal mixtures with the same block weights $w,1-w$. Their root fidelity is $w a_1+(1-w)a_2$ by block additivity. Pair the two vectors in each block to attain the lower value. This proves the equivalence and sharpness.
+\end{proof}
+
+\section{At and below the transition}
+For $g(u)=(2-2u)^{p/2}$, convexity holds for $p\ge2$. For $g(u)=(\arccos u)^p$ and $\theta=\arccos u$ the interior second derivative is
+\[
+            \frac{p\,\theta^{p-2}}{\sin^2\theta}
+                       \bigl(p-1-\theta\cot\theta\bigr).
+\]
+Since $\theta\cot\theta\le1$ on $[0,\pi/2]$, continuity gives convexity up to both endpoints for $p\ge2$. Theorem~\ref{thm:envelope} yields both formulas of Theorem~\ref{thm:main}, including their worst-pair versions. The Bures angle and Bures chord are metrics: fix a purification of the intermediate state with a large enough common ancillary space, and choose purifications of the two end states maximizing their overlaps with it. The triangle inequality for spherical angles, respectively for vector norms, bounds the distance between the end purifications. Minimizing over the end purifications gives the desired triangle inequality. Fidelity one forces equality of marginals, by equality in Hilbert-space Cauchy--Schwarz on purifications.
+
+For the converse take $P=P_{e_0}, Q=P_{e_1}$ and $R_t=(1-t)P+tQ$. Purity of the endpoints forces the direct cost $d(P,Q)$. The spectral ensemble of $R_t$ gives $W_p^d(P,R_t)\le t^{1/p}d(P,Q)$. The two equally weighted unit vectors from the introduction give
+\[
+ W_p^{d_{\rm FS}}(R_t,Q)\le \arccos\sqrt t,\qquad
+ W_p^{d_{\rm ch}}(R_t,Q)\le \sqrt{2-2\sqrt t}.
+\]
+The savings on the second leg are $\arcsin\sqrt t\ge\sqrt t$ for the angle, and $\sqrt2(1-\sqrt{1-\sqrt t})\ge\sqrt t/\sqrt2$ for the chord. If $1\le p<2$, choose any $0<t<2^{-2p/(2-p)}$. Then $t^{1/p}<\sqrt t/2$, so the first leg costs less than the saving for each metric. All three marginals commute. Plans in a larger ambient space have their positive-weight components in the corresponding marginal supports, by positivity. This completes the proof.
+
+\paragraph{Contributions.} Zirun Nie set the research objective of returning to published questions through earlier work on paired quantum ensembles. Astra developed the constant-overlap construction, the convex-envelope characterization and the qubit counterexamples, and assisted in writing the paper.
+\begin{thebibliography}{9}
+\bibitem{bf} E. Beatty and D. Stilck França, Order $p$ quantum Wasserstein distances from couplings, \emph{Ann. Henri Poincaré} 27 (2026), 787--845. \href{https://arxiv.org/abs/2402.16477}{arXiv:2402.16477}.
+\bibitem{borsoni} T. Borsoni, Metric convex extensions and optimal transport on classical and quantum structures, Sec.~3.2, Cor.~3.6 and Rem.~3.9. \href{https://arxiv.org/abs/2512.01722}{arXiv:2512.01722}.
+\bibitem{miller} T. Miller, Metricity of separable quantum optimal transport with the Hilbert--Schmidt cost, Sec.~7. \href{https://arxiv.org/abs/2609.03769}{arXiv:2609.03769}.
+\bibitem{uhlmann} A. Uhlmann, The ``transition probability'' in the state space of a $*$-algebra, \emph{Rep. Math. Phys.} 9 (1976), 273--279. \href{https://doi.org/10.1016/0034-4877(76)90060-4}{doi:10.1016/0034-4877(76)90060-4}.
+\bibitem{counter} The Omega Institute, \emph{An order-one coupling Wasserstein distance violates the triangle inequality}, \href{https://the-omega-institute.github.io/trureturing-mdbook/Blueprint/D5/S3/Quantum/QuantumChannels/CouplingWassersteinTriangleRefutation.html}{public proof record}, pure-state trace-distance cost, accessed 6 December 2026.
+\end{thebibliography}
+\end{document}
