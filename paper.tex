@@ -1,21 +1,26 @@
 \documentclass[12pt,a4paper]{article}
-\usepackage[hmargin=26mm,vmargin=24mm]{geometry}
+\usepackage[hmargin=27mm,top=23mm,bottom=25mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math}
 \usepackage[hidelinks]{hyperref}
 \setmainfont{Times New Roman}\setmathfont{texgyretermes-math.otf}
-\setlength{\parskip}{6bp}\setlength{\parindent}{1.15em}
-\setlength{\emergencystretch}{2em}\raggedbottom
-\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\setlength{\emergencystretch}{2em}
 \newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
 \newcommand{\tr}{\operatorname{tr}}\newcommand{\HH}{\mathcal H}
 \newcommand{\rf}{\mathfrak f}
 \hypersetup{pdftitle={The metricity threshold for quantum transport with the Fubini--Study cost},pdfauthor={Zirun Nie}}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\raggedbottom
+\widowpenalty=6500
+\clubpenalty=6500
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
 \begin{document}
 \begin{center}
-{\fontsize{19bp}{23bp}\selectfont\bfseries The metricity threshold for quantum transport with the Fubini--Study cost\par}
-\vspace{5pt}{\large Zirun Nie\par}Qiuzhen College, Tsinghua University\par
-6 December 2026 \quad Version 1.1
+{\fontsize{19bp}{23bp}\selectfont\bfseries The metricity threshold for\\ quantum transport with the Fubini--Study cost\par}
+\vspace{6pt}{\large Zirun Nie\par}
+{\small Qiuzhen College, Tsinghua University\par}
+\vspace{3pt}Version 1.1, 6 December 2026
 \end{center}
 \noindent\textbf{Abstract.}
 One-step separable quantum transport with the Fubini--Study ground distance is a metric precisely at orders $2\le p\le\infty$, in every dimension at least two. Throughout this interval it equals the Bures angle. For the Bures chord we extend the quadratic formula of Tóth and Pitrik to all orders $p\ge2$. Below two, three commuting qubit states violate both triangle inequalities. The positive result uses paired decompositions with exactly the root fidelity as the overlap of every pair. We also determine the sharp upper and lower transport costs at fixed root fidelity for every continuous decreasing radial cost.
@@ -105,7 +110,8 @@ For the converse take $P=P_{e_0}, Q=P_{e_1}$ and $R_t=(1-t)P+tQ$. Purity of the 
 \]
 The savings on the second leg are $\arcsin\sqrt t\ge\sqrt t$ for the angle, and $\sqrt2(1-\sqrt{1-\sqrt t})\ge\sqrt t/\sqrt2$ for the chord. If $1\le p<2$, choose any $0<t<2^{-2p/(2-p)}$. Then $t^{1/p}<\sqrt t/2$, so the first leg costs less than the saving for each metric. All three marginals commute. Plans in a larger ambient space have their positive-weight components in the corresponding marginal supports, by positivity. This completes the proof.
 
-\paragraph{Contributions.} Zirun Nie set the research objective of returning to published questions through earlier work on paired quantum ensembles. Astra developed the constant-overlap construction, the convex-envelope characterization and the qubit counterexamples, and assisted in writing the paper.
+\section*{Acknowledgment}
+Zirun Nie set the research objective of returning to published questions through earlier work on paired quantum ensembles. Astra developed the constant-overlap construction, the convex-envelope characterization and the qubit counterexamples, and assisted in writing the paper.
 \begin{thebibliography}{9}
 \bibitem{bf} E. Beatty and D. Stilck França, Order $p$ quantum Wasserstein distances from couplings, \emph{Ann. Henri Poincaré} 27 (2026), 787--845. \href{https://arxiv.org/abs/2402.16477}{arXiv:2402.16477}.
 \bibitem{borsoni} T. Borsoni, Metric convex extensions and optimal transport on classical and quantum structures, Sec.~3.2, Cor.~3.6 and Rem.~3.9. \href{https://arxiv.org/abs/2512.01722}{arXiv:2512.01722}.

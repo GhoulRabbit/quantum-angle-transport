@@ -18,7 +18,7 @@ Tóth and Pitrik proved the maximal mean-overlap identity and the order-two Bure
 
 The NumPy script constructed plans for 35 matrix pairs in dimensions 2–8, including singular matrices. The largest absolute reconstruction or diagonal residual was 2.64e-15. It also checked both qubit witnesses at six subquadratic orders. The bounds and limiting arguments are proved in the paper. No Lean formalization or external peer review is claimed for this version.
 
-PDF SHA-256 `3bc872bf30dcba8f6c39cba3c263209894c0252303dffdfcae4d334dd526a0a5`.
+PDF SHA-256 `4f49e1ab2e27009e6b5403891e45382de83600eaa1ee52d8cbb089d64d4c48eb`.
 
 ## Citation
 
